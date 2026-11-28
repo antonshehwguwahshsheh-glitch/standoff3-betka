@@ -20,11 +20,10 @@ jobs:
         relative_project_path: ./
         archive_output: true
         
-    - name: Find APK
-      run: find . -name "*.apk"
-      
-    - name: Upload APK
+    - name: Upload Everything
       uses: actions/upload-artifact@v4
       with:
-        name: Android-APK
-        path: "**/*.apk"
+        name: Game-APK
+        path: |
+          ./
+          !.git/
