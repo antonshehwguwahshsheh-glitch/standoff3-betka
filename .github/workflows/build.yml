@@ -18,12 +18,10 @@ jobs:
         godot_executable_download_url: https://github.com/godotengine/godot/releases/download/4.2.1-stable/Godot_v4.2.1-stable_linux.x86_64.zip
         godot_export_templates_download_url: https://github.com/godotengine/godot/releases/download/4.2.1-stable/Godot_v4.2.1-stable_export_templates.tpz
         relative_project_path: ./
-        archive_output: true
+        archive_output: false  # Отключаем автоматическое архивирование
         
-    - name: Upload Everything
+    - name: Upload APK Only
       uses: actions/upload-artifact@v4
       with:
-        name: Game-APK
-        path: |
-          ./
-          !.git/
+        name: MyGameAPK
+        path: "**/*.apk"  # Ищем только APK по всем папкам
